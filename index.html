@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepWave — 100% Offline Brown &amp; White Noise, Sleep Sounds &amp; Free Tinnitus Notch</title>
+    <meta name="description" content="Calm, 100% offline sleep sound mixer for Android. 23 seamless sounds, warm analog brown &amp; white noise, free guided tinnitus matcher &amp; notch, zero-blue OLED bedside clock, sunrise alarm, and one-time PRO unlock with zero subscriptions.">
+    <meta name="theme-color" content="#05050A">
+    <link rel="canonical" href="https://qhonarq.github.io/DeepWave/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DeepWave">
+    <meta property="og:title" content="DeepWave — Sleep Sounds That Belong to You. Never a Subscription.">
+    <meta property="og:description" content="100% offline Android sleep mixer: 23 seamless layers, warm brown &amp; white noise, free guided tinnitus notch &amp; octave check, Morning Receipt &amp; Battery Shield, and zero ads.">
+    <meta property="og:url" content="https://qhonarq.github.io/DeepWave/">
+    <meta property="og:image" content="https://qhonarq.github.io/DeepWave/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeepWave — 100% Offline Sleep Sounds &amp; Free Tinnitus Notch">
+    <meta name="twitter:description" content="23 seamless sounds, warm analog brown &amp; white noise, free tinnitus matcher &amp; notch, zero-blue OLED clock, zero ads, never a subscription.">
+    <meta name="twitter:image" content="https://qhonarq.github.io/DeepWave/og-card.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DeepWave: Brown & White Noise",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "HealthApplication",
+      "description": "100% offline Android sleep sound mixer, white & brown noise synthesizer, free guided tinnitus notch & masking tool, zero-blue OLED bedside clock, and sunrise dawn alarm with zero subscriptions.",
+      "url": "https://qhonarq.github.io/DeepWave/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.deepwave.app",
+      "softwareVersion": "1.1.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "23 seamless acoustic layers & warm analog noise",
+        "100% offline & Airplane Mode ready",
+        "Free guided tinnitus matcher, octave check & notch/masking filter",
+        "Bring Your Own Sound offline audio import",
+        "Morning Receipt & OEM Battery Shield",
+        "Zero-blue-light OLED landscape bedside clock & dawn alarm",
+        "Offline DW1 QR mix recipe cards"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does DeepWave require a monthly or yearly subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DeepWave never sells recurring subscriptions. 15 sounds, Bring Your Own Sound, custom mixes, QR sharing, the full Tinnitus Matcher/Notch/Masking tool, Sunrise Alarm, Bedside Clock, Breath Coach, and Morning Receipt are free forever. Optional PRO is a single one-time unlock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DeepWave work completely offline in Airplane Mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every sound is synthesized or streamed directly from local storage on your Android phone. There are no accounts, no cloud servers, no analytics SDKs, and no ads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DeepWave a medical device for tinnitus or insomnia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. DeepWave is a wellness and ambient sound app designed for everyday relaxation, focus, and acoustic comfort. It is not a medical device and does not diagnose, treat, cure, or prevent any disease or medical condition."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --bg: #05050A;
+            --surface: #0D0C14;
+            --elevated: #171522;
+            --border: #2C273D;
+            --cyan: #00E5FF;
+            --violet: #9E86FF;
+            --gold: #FFD54F;
+            --amber: #FFB300;
+            --green: #00E676;
+            --text: #FBFBFE;
+            --muted: #9B95AD;
+            --radius: 20px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(900px 520px at 15% -5%, rgba(0, 229, 255, 0.10), transparent 60%),
+                radial-gradient(800px 520px at 88% 5%, rgba(158, 134, 255, 0.11), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: var(--cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        header {
+            position: sticky; top: 0; z-index: 20;
+            backdrop-filter: blur(14px);
+            background: rgba(5, 5, 10, 0.84);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .nav {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding: 14px 0; flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 900; letter-spacing: 3px; font-size: 16px; color: var(--text);
+        }
+        .brand:hover { text-decoration: none; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+        .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+        .nav-links a { color: var(--muted); }
+        .nav-links a:hover { color: var(--text); text-decoration: none; }
+        .lang-btn {
+            background: var(--elevated); color: var(--text); border: 1px solid var(--border);
+            border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
+        .lang-btn:hover { border-color: var(--cyan); }
+        .hero { padding: 72px 0 44px; text-align: center; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 229, 255, 0.10); color: var(--cyan);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px;
+        }
+        h1 {
+            font-size: clamp(32px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.02em;
+            margin: 18px auto 16px; max-width: 820px; font-weight: 900;
+        }
+        .grad {
+            background: linear-gradient(95deg, #FBFBFE 10%, #00E5FF 55%, #9E86FF 95%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .lead {
+            color: var(--muted); font-size: clamp(16px, 2.2vw, 19px);
+            max-width: 680px; margin: 0 auto 28px;
+        }
+        .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 24px; border-radius: 14px; font-weight: 800; font-size: 15px;
+            cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, border-color .15s ease;
+        }
+        .btn:hover { transform: translateY(-1px); text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #00E5FF, #5B8CFF); color: #05050A; }
+        .btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border); }
+        .btn-secondary:hover { border-color: var(--cyan); }
+        .trust-bar {
+            display: flex; justify-content: center; gap: 10px 22px; flex-wrap: wrap;
+            margin-top: 26px; color: var(--muted); font-size: 13px; font-weight: 600;
+        }
+        .trust-bar span::before { content: "✓ "; color: var(--green); font-weight: 900; }
+
+        section { padding: 44px 0; }
+        .section-head { text-align: center; margin-bottom: 28px; }
+        .kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+        h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 8px 0 8px; font-weight: 850; }
+        .sub { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 15px; }
+
+        /* Live Interactive Audio Lab */
+        .lab-card {
+            background: linear-gradient(180deg, rgba(23,21,34,0.92), rgba(13,12,20,0.96));
+            border: 1px solid var(--border); border-radius: 24px; padding: 26px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+        }
+        .lab-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: center; }
+        @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+        .noise-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .noise-pill {
+            background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+            padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        .noise-pill.active { background: rgba(0,229,255,0.14); color: var(--cyan); border-color: var(--cyan); }
+        .control-row { margin: 14px 0; }
+        .control-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--muted); }
+        .control-label strong { color: var(--text); }
+        input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+        .lab-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        .toggle-btn {
+            background: var(--surface); color: var(--text); border: 1px solid var(--border);
+            padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        .toggle-btn.on { background: rgba(158, 134, 255, 0.18); border-color: var(--violet); color: #E4DCFF; }
+        canvas.viz {
+            width: 100%; height: 180px; display: block;
+            background: #06060C; border: 1px solid var(--border); border-radius: 16px;
+        }
+        .lab-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+        /* Bento Grid */
+        .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 880px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 22px;
+        }
+        .card.span-2 { grid-column: span 2; }
+        @media (max-width: 600px) { .card.span-2 { grid-column: span 1; } }
+        .tag {
+            display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
+            padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+            background: rgba(0,229,255,0.10); color: var(--cyan);
+        }
+        .tag.amber { background: rgba(255,179,0,0.14); color: var(--amber); }
+        .tag.green { background: rgba(0,230,118,0.12); color: var(--green); }
+        .tag.violet { background: rgba(158,134,255,0.14); color: var(--violet); }
+        .card h3 { margin: 0 0 8px; font-size: 18px; }
+        .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+        /* Comparison Table */
+        .table-wrap {
+            overflow-x: auto; background: var(--surface);
+            border: 1px solid var(--border); border-radius: var(--radius);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+        th { font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.02); }
+        td.dw { color: var(--text); font-weight: 700; background: rgba(0, 229, 255, 0.04); }
+        th.dw { color: var(--cyan); background: rgba(0, 229, 255, 0.08); }
+        .yes { color: var(--green); font-weight: 800; }
+        .no { color: #FF7B7B; font-weight: 700; }
+
+        .disclaimer {
+            background: rgba(255, 213, 79, 0.06); border: 1px solid rgba(255, 213, 79, 0.25);
+            border-radius: 16px; padding: 18px 20px; font-size: 13px; color: var(--muted);
+        }
+        .disclaimer strong { color: var(--gold); }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 32px 0 48px; margin-top: 24px;
+            display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 13px; color: var(--muted);
+        }
+        .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="#"><span class="dot"></span>DEEPWAVE</a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#demo" data-i18n="nav_demo">Live Sound Lab</a>
+                <a href="#features" data-i18n="nav_features">Features</a>
+                <a href="#compare" data-i18n="nav_compare">No Subscription</a>
+                <a href="mix/" data-i18n="nav_mix">DW1 Mix Decoder</a>
+                <a href="privacy_policy.html" data-i18n="nav_privacy">Privacy &amp; Credits</a>
+                <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">TR / EN</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <div class="pill" data-i18n="hero_pill">100% OFFLINE &middot; ZERO ADS &middot; NEVER A SUBSCRIPTION</div>
+            <h1><span class="grad" data-i18n="hero_title">Sleep sounds that belong to you. Never a subscription.</span></h1>
+            <p class="lead" data-i18n="hero_lead">
+                A calm Android sleep sanctuary built on 23 seamless acoustic layers, warm analog brown &amp; white noise, a free guided tinnitus notch tool, and overnight reliability proof — completely offline in Airplane Mode.
+            </p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.deepwave.app" rel="noopener noreferrer" data-i18n="cta_play">Get DeepWave on Google Play</a>
+                <a class="btn btn-secondary" href="#demo" data-i18n="cta_demo">Hear Live Browser Demo</a>
+                <a class="btn btn-secondary" href="mix/" data-i18n="cta_mix">Open a DW1 Mix Code</a>
+            </div>
+            <div class="trust-bar">
+                <span data-i18n="t1">Airplane-Mode Ready</span>
+                <span data-i18n="t2">Zero Accounts or Cloud</span>
+                <span data-i18n="t3">Free Tinnitus Matcher &amp; Notch</span>
+                <span data-i18n="t4">One-Time Optional PRO</span>
+            </div>
+        </section>
+
+        <!-- Interactive Browser Sound & Tinnitus Notch Demo (100% local Web Audio API, zero external files) -->
+        <section id="demo">
+            <div class="section-head">
+                <div class="kicker" data-i18n="demo_kicker">INTERACTIVE BROWSER PREVIEW</div>
+                <h2 data-i18n="demo_title">Test Warm Analog Noise &amp; Live Tinnitus Notch</h2>
+                <p class="sub" data-i18n="demo_sub">Synthesized locally inside your browser with Web Audio API — zero audio downloads, zero tracking.</p>
+            </div>
+            <div class="lab-card">
+                <div class="lab-grid">
+                    <div>
+                        <div class="noise-pills" role="group" aria-label="Noise color">
+                            <button class="noise-pill active" data-noise="brown" type="button" data-i18n="n_brown">Analog Brown</button>
+                            <button class="noise-pill" data-noise="pink" type="button" data-i18n="n_pink">Pink Calm</button>
+                            <button class="noise-pill" data-noise="green" type="button" data-i18n="n_green">Green Nature</button>
+                            <button class="noise-pill" data-noise="white" type="button" data-i18n="n_white">Pure White</button>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label">
+                                <span data-i18n="lbl_vol">Volume</span>
+                                <strong id="volVal">35%</strong>
+                            </div>
+                            <input id="volSlider" type="range" min="0" max="100" value="35">
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label">
+                                <span data-i18n="lbl_notch">Tinnitus Notch Center Frequency</span>
+                                <strong id="notchVal">6,000 Hz (-24 dB)</strong>
+                            </div>
+                            <input id="notchSlider" type="range" min="1000" max="12000" step="50" value="6000">
+                        </div>
+                        <div class="lab-actions">
+                            <button class="btn btn-primary" id="playDemoBtn" type="button" data-i18n="btn_play">▶ Play Live Audio</button>
+                            <button class="toggle-btn" id="notchToggleBtn" type="button" data-i18n="btn_notch_off">Notch Filter: OFF</button>
+                        </div>
+                        <p class="lab-note" data-i18n="lab_note">Tip: Start at a gentle volume with headphones. Toggle the Notch Filter and sweep the slider to hear a real-time spectral dip carved out of the sound.</p>
+                    </div>
+                    <div>
+                        <canvas class="viz" id="spectrumCanvas" width="520" height="220" aria-label="Live audio spectrum preview"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7-Pillar Bento Showcase -->
+        <section id="features">
+            <div class="section-head">
+                <div class="kicker" data-i18n="feat_kicker">ENGINEERED FOR DEEP NIGHTS</div>
+                <h2 data-i18n="feat_title">Seven Pillars Built Without Compromises</h2>
+                <p class="sub" data-i18n="feat_sub">Designed like an acoustic instrument — under 256 KB RAM per streamed layer, zero audible loop seams, and honest wellness boundaries.</p>
+            </div>
+            <div class="bento">
+                <article class="card span-2">
+                    <span class="tag">23 LAYERS &middot; &lt;256 KB/VOICE</span>
+                    <h3 data-i18n="f1_t">Seamless Field Recordings &amp; Warm Analog Noise</h3>
+                    <p data-i18n="f1_p">Mix 23 built-in sounds — analog-shaped brown, pink, green, and white noise plus night rain, ocean waves, cabin fire, sleeper train, cozy library, cat purr, forest stream, thunder, and harmonic tones. Anti-repetition crossfades eliminate loop fatigue all night long.</p>
+                </article>
+                <article class="card">
+                    <span class="tag green">100% FREE</span>
+                    <h3 data-i18n="f2_t">Guided Tinnitus Matcher, Octave Check &amp; Notch</h3>
+                    <p data-i18n="f2_p">Match 1–12 kHz free with Pure/Pulsed bracketing and built-in f/2 · f · 2f Octave Check. Switch between configurable ±Hz / -dB Notch and Narrowband Masking across every layer.</p>
+                </article>
+                <article class="card">
+                    <span class="tag green">RELIABILITY PROOF</span>
+                    <h3 data-i18n="f3_t">Morning Receipt &amp; OEM Battery Shield</h3>
+                    <p data-i18n="f3_p">One-screen manufacturer battery setup (Samsung, Xiaomi, Huawei/Honor, OnePlus, Vivo) plus a private Morning Receipt showing exact overnight duration, interruptions, and battery impact.</p>
+                </article>
+                <article class="card">
+                    <span class="tag violet">OFFLINE BYOS</span>
+                    <h3 data-i18n="f4_t">Bring Your Own Sound</h3>
+                    <p data-i18n="f4_p">Import your own MP3, WAV, OGG, M4A, or FLAC files via Android&rsquo;s privacy-safe file picker with zero storage permissions. Supports 16/24/32-bit PCM, seamless looping, and renaming.</p>
+                </article>
+                <article class="card">
+                    <span class="tag amber">ZERO BLUE LIGHT</span>
+                    <h3 data-i18n="f5_t">OLED Dock Clock &amp; Circadian Dawn Alarm</h3>
+                    <p data-i18n="f5_p">True pitch-black OLED bedside clock with strict zero-blue warm amber &amp; ultra-dim modes, landscape nightstand dock, and gradual amber sunrise light with gentle birdsong.</p>
+                </article>
+                <article class="card">
+                    <span class="tag violet">EYES-CLOSED HAPTICS</span>
+                    <h3 data-i18n="f6_t">4-7-8, Box &amp; 5.5s Breath Coach</h3>
+                    <p data-i18n="f6_p">Follow calming tactile haptic vibrations and synchronized acoustic swell in complete darkness without staring at a bright phone screen.</p>
+                </article>
+                <article class="card span-2">
+                    <span class="tag">ZERO SERVERS &middot; DW1: CRC-8</span>
+                    <h3 data-i18n="f7_t">Offline Mix Links &amp; Scannable QR Recipe Cards</h3>
+                    <p data-i18n="f7_p">Export any custom blend as a high-contrast 1080&times;1350 PNG recipe card or a compact <strong>#DW1:</strong> web link. Because the recipe stays in the URL hash fragment, your mix never touches a server — scan or tap to preview online or open directly inside DeepWave.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Honest Anti-Subscription Comparison -->
+        <section id="compare">
+            <div class="section-head">
+                <div class="kicker" data-i18n="cmp_kicker">HONEST PRICING</div>
+                <h2 data-i18n="cmp_title">Why Pay $70 Every Year for Brown Noise?</h2>
+                <p class="sub" data-i18n="cmp_sub">DeepWave runs 100% on your phone with zero cloud hosting bills — so you never pay rent to sleep.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="th_feat">Capability</th>
+                            <th class="dw">DeepWave</th>
+                            <th data-i18n="th_others">Typical Sleep Apps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-i18n="c1">Pricing model</td>
+                            <td class="dw yes" data-i18n="c1_dw">Free core + optional one-time PRO (~$6.99–$8.99 once)</td>
+                            <td class="no" data-i18n="c1_o">$69.99 – $99.99 / year recurring</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c2">3-year total cost</td>
+                            <td class="dw yes" data-i18n="c2_dw">$0 free, or ~$7.99 once forever</td>
+                            <td class="no">$210 – $300</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c3">Works 100% offline / Airplane Mode</td>
+                            <td class="dw yes" data-i18n="c3_dw">Yes — zero servers</td>
+                            <td class="no" data-i18n="c3_o">Account &amp; cloud streaming required</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c4">Guided Tinnitus Matcher + Octave Check + Notch</td>
+                            <td class="dw yes" data-i18n="c4_dw">Included 100% free</td>
+                            <td class="no" data-i18n="c4_o">Separate $100+/yr app or locked</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c5">Morning Receipt &amp; OEM Battery Shield</td>
+                            <td class="dw yes" data-i18n="c5_dw">Built-in, on-device only</td>
+                            <td class="no" data-i18n="c5_o">Silently stops at 2 AM</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c6">Bring Your Own Sound (MP3/WAV/OGG/M4A/FLAC)</td>
+                            <td class="dw yes" data-i18n="c6_dw">Included free (zero storage permission)</td>
+                            <td class="no" data-i18n="c6_o">Rarely supported</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="c7">Ads, accounts &amp; analytics trackers</td>
+                            <td class="dw yes" data-i18n="c7_dw">Zero</td>
+                            <td class="no" data-i18n="c7_o">Login wall + tracking SDKs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <div class="disclaimer">
+                <strong data-i18n="disc_title">Wellness &amp; Non-Medical Notice:</strong>
+                <span data-i18n="disc_body">DeepWave is a wellness and ambient sound app for relaxation, focus, and personal acoustic comfort. DeepWave is not a medical device, and it does not diagnose, treat, cure, or prevent any disease or medical condition (including insomnia, hearing loss, or tinnitus). Always listen at a safe, comfortable volume.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;width:100%;">
+            <div>&copy; 2026 DeepWave &middot; <a href="mailto:qhonarq@gmail.com">qhonarq@gmail.com</a></div>
+            <div class="foot-links">
+                <a href="mix/">DW1 Mix Decoder</a>
+                <a href="privacy_policy.html">Privacy Policy</a>
+                <a href="privacy_policy.html#credits">Sound Credits</a>
+                <a href="https://play.google.com/store/apps/details?id=com.deepwave.app" rel="noopener noreferrer">Google Play</a>
+                <a href="https://github.com/qhonarq/DeepWave" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        // ---- Client-side EN/TR Toggle (zero cookies) ----
+        const TR = {
+            nav_demo: "Canlı Ses Laboratuvarı",
+            nav_features: "Özellikler",
+            nav_compare: "Abonelik Yok",
+            nav_mix: "DW1 Miks Çözücü",
+            nav_privacy: "Gizlilik & Krediler",
+            hero_pill: "%100 ÇEVRİMDIŞI · SIFIR REKLAM · ASLA ABONELİK YOK",
+            hero_title: "Size ait uyku sesleri. Asla abonelik yok.",
+            hero_lead: "23 dikişsiz akustik katman, sıcak analog kahverengi & beyaz gürültü, ücretsiz rehberli tinnitus çentik aracı ve gece boyu güvenilirlik kanıtıyla uçak modunda çalışan Android uyku sığınağı.",
+            cta_play: "Google Play'den İndir",
+            cta_demo: "Tarayıcıda Canlı Dinle",
+            cta_mix: "DW1 Miks Kodu Aç",
+            t1: "Uçak Moduna Hazır",
+            t2: "Hesap ve Bulut Yok",
+            t3: "Ücretsiz Tinnitus Eşleyici & Çentik",
+            t4: "İsteğe Bağlı Tek Seferlik PRO",
+            demo_kicker: "ETKİLEŞİMLİ TARAYICI ÖNİZLEMESİ",
+            demo_title: "Sıcak Analog Gürültü & Canlı Tinnitus Çentiğini Deneyin",
+            demo_sub: "Tarayıcınızda Web Audio API ile yerel olarak sentezlenir — harici ses indirmesi ve takip yok.",
+            n_brown: "Analog Kahverengi",
+            n_pink: "Pembe Huzur",
+            n_green: "Yeşil Doğa",
+            n_white: "Saf Beyaz",
+            lbl_vol: "Ses Seviyesi",
+            lbl_notch: "Tinnitus Çentik Merkez Frekansı",
+            btn_play: "▶ Canlı Sesi Başlat",
+            btn_stop: "■ Sesi Durdur",
+            btn_notch_off: "Çentik Filtresi: KAPALI",
+            btn_notch_on: "Çentik Filtresi: AÇIK (-24 dB)",
+            lab_note: "İpucu: Kulaklıkla düşük seste başlatın. Çentik Filtresini açıp kaydırıcıyı hareket ettirerek gerçek zamanlı spektral oyuğu duyun.",
+            feat_kicker: "DERİN GECELER İÇİN MÜHENDİSLİK",
+            feat_title: "Ödünsüz Yedi Temel Sütun",
+            feat_sub: "Bir akustik enstrüman titizliğiyle tasarlandı — katman başına 256 KB altı RAM, dikişsiz akış ve şeffaf wellness sınırları.",
+            f1_t: "Dikişsiz Saha Kayıtları & Sıcak Analog Gürültü",
+            f1_p: "23 dahili katmanı harmanlayın: analog dokulu kahverengi, pembe, yeşil ve beyaz gürültü; gece yağmuru, okyanus, kulübe ateşi, gece treni, kütüphane, kedi mırıltısı, orman deresi, gök gürültüsü ve harmonik tonlar.",
+            f2_t: "Ücretsiz Rehberli Tinnitus Eşleyici, Oktav Kontrolü & Çentik",
+            f2_p: "1–12 kHz aralığını Saf/Darbeli ton ve f/2 · f · 2f Oktav Kontrolü ile tamamen ücretsiz eşleyin. Tüm katmanlarda ±Hz / -dB Çentik ve Dar Bant Maskeleme arasında geçin.",
+            f3_t: "Sabah Makbuzu & Gece Pil Kalkanı",
+            f3_p: "Samsung, Xiaomi, Huawei/Honor, OnePlus ve Vivo için tek ekran pil rehberi + gece kaç saat çaldığını, kesinti sayısını ve pil tüketimini gösteren cihaz içi Sabah Makbuzu.",
+            f4_t: "Kendi Sesini Getir (Çevrimdışı)",
+            f4_p: "MP3, WAV, OGG, M4A veya FLAC dosyalarınızı ek depolama izni olmadan ekleyin. 16/24/32-bit PCM, dikişsiz döngü ve yeniden adlandırma destekli.",
+            f5_t: "Sıfır Mavi Işık OLED Saat & Şafak Alarmı",
+            f5_p: "Saf OLED siyahında sıfır mavi ışıklı sıcak kehribar ve ultra loş mod, yatay komodin görünümü ve kademeli gün doğumu ışığıyla nazik uyanış.",
+            f6_t: "4-7-8, Kutu & 5,5 sn Haptik Nefes Koçu",
+            f6_p: "Karanlıkta ekrana bakmadan yumuşak titreşimler ve senkron ses kabarmasıyla sakin nefes ritmini takip edin.",
+            f7_t: "Çevrimdışı Miks Bağlantıları & Taranabilir QR Kartları",
+            f7_p: "Favori miksinizi 1080×1350 PNG QR kartı veya #DW1: bağlantısı olarak paylaşın. Veri URL hash parçasında kaldığı için hiçbir sunucuya gitmez.",
+            cmp_kicker: "ŞEFFAF FİYATLANDIRMA",
+            cmp_title: "Kahverengi Gürültü İçin Neden Her Yıl 70$ Ödeyesiniz?",
+            cmp_sub: "DeepWave %100 telefonunuzda çalışır, bulut sunucu maliyeti yoktur — uyumak için kira ödemezsiniz.",
+            th_feat: "Özellik",
+            th_others: "Klasik Uyku Uygulamaları",
+            c1: "Fiyatlandırma modeli",
+            c1_dw: "Ücretsiz çekirdek + isteğe bağlı tek seferlik PRO",
+            c1_o: "Yıllık 69,99$ – 99,99$ yinelenen abonelik",
+            c2: "3 yıllık toplam maliyet",
+            c2_dw: "Ücretsiz 0$ veya ömür boyu tek ödeme",
+            c3: "%100 çevrimdışı / Uçak Modu",
+            c3_dw: "Evet — sıfır sunucu",
+            c3_o: "Hesap ve bulut bağlantısı gerekir",
+            c4: "Rehberli Tinnitus Eşleyici + Oktav Kontrolü + Çentik",
+            c4_dw: "%100 ücretsiz dahil",
+            c4_o: "Ayrı yıllık abonelik veya kilitli",
+            c5: "Sabah Makbuzu & Pil Kalkanı",
+            c5_dw: "Dahili, yalnızca cihaz içi",
+            c5_o: "Gece 02:00'de sessizce kapanır",
+            c6: "Kendi Sesini Getir (MP3/WAV/OGG/M4A/FLAC)",
+            c6_dw: "Ücretsiz dahil (depolama izni yok)",
+            c6_o: "Nadiren desteklenir",
+            c7: "Reklam, hesap ve analitik takipçileri",
+            c7_dw: "Sıfır",
+            c7_o: "Giriş duvarı ve izleme SDK'ları",
+            disc_title: "Wellness & Tıbbi Olmayan Bilgilendirme:",
+            disc_body: "DeepWave günlük rahatlama, odak ve kişisel akustik konfor için tasarlanmış bir ortam sesi uygulamasıdır. Tıbbi cihaz değildir; hiçbir hastalığı veya tıbbi durumu teşhis, tedavi, iyileştirme veya önleme amacı taşımaz."
+        };
+        const EN = {};
+        document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+        let currentLang = (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+        let isPlaying = false;
+        let notchEnabled = false;
+
+        function applyLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = lang === "tr" ? TR : EN;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const k = el.dataset.i18n;
+                if (dict[k]) el.textContent = dict[k];
+            });
+            updateButtons();
+        }
+        document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "en" ? "tr" : "en"));
+
+        // ---- Live Web Audio Noise & Cascaded Biquad Tinnitus Notch Demo ----
+        let ctx = null, srcNode = null, masterGain = null, notch1 = null, notch2 = null, analyser = null, rafId = 0;
+        let noiseColor = "brown";
+        const volSlider = document.getElementById("volSlider");
+        const notchSlider = document.getElementById("notchSlider");
+        const volVal = document.getElementById("volVal");
+        const notchVal = document.getElementById("notchVal");
+        const playBtn = document.getElementById("playDemoBtn");
+        const notchBtn = document.getElementById("notchToggleBtn");
+        const canvas = document.getElementById("spectrumCanvas");
+        const g = canvas.getContext("2d");
+
+        function updateButtons() {
+            const tr = currentLang === "tr";
+            playBtn.textContent = isPlaying ? (tr ? TR.btn_stop : "■ Stop Audio") : (tr ? TR.btn_play : "▶ Play Live Audio");
+            notchBtn.textContent = notchEnabled
+                ? (tr ? TR.btn_notch_on : "Notch Filter: ON (-24 dB)")
+                : (tr ? TR.btn_notch_off : "Notch Filter: OFF");
+            notchBtn.classList.toggle("on", notchEnabled);
+        }
+
+        function createNoiseBuffer(audioCtx, color) {
+            const sr = audioCtx.sampleRate;
+            const len = sr * 4;
+            const buf = audioCtx.createBuffer(2, len, sr);
+            for (let ch = 0; ch < 2; ch++) {
+                const out = buf.getChannelData(ch);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, brown = 0, gLp = 0, gHp = 0, prevIn = 0;
+                for (let i = 0; i < len; i++) {
+                    const w = Math.random() * 2 - 1;
+                    let s = w * 0.25;
+                    if (color === "brown") {
+                        brown = (brown + 0.024 * w) / 1.024;
+                        s = Math.tanh(brown * 3.8) * 0.7;
+                    } else if (color === "pink") {
+                        b0 = 0.99886 * b0 + w * 0.0555179;
+                        b1 = 0.99332 * b1 + w * 0.0750759;
+                        b2 = 0.96900 * b2 + w * 0.1538520;
+                        b3 = 0.86650 * b3 + w * 0.3104856;
+                        b4 = 0.55000 * b4 + w * 0.5329522;
+                        b5 = -0.7616 * b5 - w * 0.0168980;
+                        s = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.07;
+                        b6 = w * 0.115926;
+                    } else if (color === "green") {
+                        gLp = gLp + 0.08 * (w - gLp);
+                        gHp = 0.97 * (gHp + gLp - prevIn);
+                        prevIn = gLp;
+                        s = Math.tanh(gHp * 2.4) * 0.5;
+                    }
+                    out[i] = s;
+                }
+            }
+            return buf;
+        }
+
+        function syncNotch() {
+            const hz = Number(notchSlider.value);
+            notchVal.textContent = hz.toLocaleString() + " Hz (-24 dB)";
+            if (!ctx || !notch1 || !notch2) return;
+            const now = ctx.currentTime;
+            const gainDb = notchEnabled ? -12 : 0; // 2 cascaded peaking stages = -24 dB
+            notch1.frequency.setTargetAtTime(hz, now, 0.02);
+            notch2.frequency.setTargetAtTime(hz, now, 0.02);
+            notch1.gain.setTargetAtTime(gainDb, now, 0.02);
+            notch2.gain.setTargetAtTime(gainDb, now, 0.02);
+        }
+
+        function startAudio() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!ctx) ctx = new AudioCtx();
+            if (ctx.state === "suspended") ctx.resume();
+            stopSourceOnly();
+
+            srcNode = ctx.createBufferSource();
+            srcNode.buffer = createNoiseBuffer(ctx, noiseColor);
+            srcNode.loop = true;
+
+            notch1 = ctx.createBiquadFilter();
+            notch1.type = "peaking"; notch1.Q.value = 2.8;
+            notch2 = ctx.createBiquadFilter();
+            notch2.type = "peaking"; notch2.Q.value = 2.8;
+
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(Number(volSlider.value) / 100 * 0.65, ctx.currentTime + 0.18);
+
+            analyser = ctx.createAnalyser();
+            analyser.fftSize = 256;
+
+            srcNode.connect(notch1);
+            notch1.connect(notch2);
+            notch2.connect(masterGain);
+            masterGain.connect(analyser);
+            analyser.connect(ctx.destination);
+
+            syncNotch();
+            srcNode.start();
+            isPlaying = true;
+            updateButtons();
+            drawViz();
+        }
+
+        function stopSourceOnly() {
+            if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch (_) {} srcNode = null; }
+        }
+
+        function stopAudio() {
+            if (masterGain && ctx) {
+                masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+                const oldSrc = srcNode;
+                srcNode = null;
+                setTimeout(() => { try { oldSrc && oldSrc.stop(); } catch (_) {} }, 140);
+            } else {
+                stopSourceOnly();
+            }
+            isPlaying = false;
+            updateButtons();
+            cancelAnimationFrame(rafId);
+            drawIdleViz();
+        }
+
+        function drawIdleViz() {
+            const w = canvas.width, h = canvas.height;
+            g.clearRect(0, 0, w, h);
+            const hz = Number(notchSlider.value);
+            const nx = ((Math.log10(hz) - Math.log10(200)) / (Math.log10(16000) - Math.log10(200))) * w;
+            g.strokeStyle = "rgba(0,229,255,0.45)";
+            g.lineWidth = 2.5;
+            g.beginPath();
+            for (let x = 0; x <= w; x += 4) {
+                let y = h * 0.56;
+                if (notchEnabled) {
+                    const dist = (x - nx) / 22;
+                    y += Math.exp(-dist * dist) * (h * 0.34);
+                }
+                if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+            }
+            g.stroke();
+            if (notchEnabled) {
+                g.strokeStyle = "rgba(158,134,255,0.7)";
+                g.setLineDash([4, 4]);
+                g.beginPath(); g.moveTo(nx, 16); g.lineTo(nx, h - 16); g.stroke();
+                g.setLineDash([]);
+            }
+        }
+
+        function drawViz() {
+            if (!isPlaying || !analyser) return;
+            const data = new Uint8Array(analyser.frequencyBinCount);
+            analyser.getByteFrequencyData(data);
+            const w = canvas.width, h = canvas.height;
+            g.fillStyle = "#06060C";
+            g.fillRect(0, 0, w, h);
+
+            const bars = 48;
+            const bw = (w - 24) / bars;
+            for (let i = 0; i < bars; i++) {
+                const idx = Math.min(data.length - 1, Math.floor(Math.pow(i / bars, 1.35) * data.length));
+                const v = data[idx] / 255;
+                const bh = Math.max(4, v * (h - 32));
+                const grad = g.createLinearGradient(0, h - bh, 0, h);
+                grad.addColorStop(0, notchEnabled ? "#9E86FF" : "#00E5FF");
+                grad.addColorStop(1, "rgba(0,229,255,0.12)");
+                g.fillStyle = grad;
+                g.fillRect(12 + i * bw, h - 14 - bh, Math.max(3, bw - 3), bh);
+            }
+            if (notchEnabled && ctx) {
+                const hz = Number(notchSlider.value);
+                const frac = Math.pow(Math.min(1, hz / (ctx.sampleRate / 2)), 1 / 1.35);
+                const nx = 12 + frac * (w - 24);
+                g.strokeStyle = "#FFD54F";
+                g.lineWidth = 2;
+                g.beginPath(); g.moveTo(nx, 12); g.lineTo(nx, h - 12); g.stroke();
+            }
+            rafId = requestAnimationFrame(drawViz);
+        }
+
+        playBtn.addEventListener("click", () => isPlaying ? stopAudio() : startAudio());
+        notchBtn.addEventListener("click", () => {
+            notchEnabled = !notchEnabled;
+            syncNotch();
+            updateButtons();
+            if (!isPlaying) drawIdleViz();
+        });
+        volSlider.addEventListener("input", () => {
+            volVal.textContent = volSlider.value + "%";
+            if (masterGain && ctx) {
+                masterGain.gain.setTargetAtTime(Number(volSlider.value) / 100 * 0.65, ctx.currentTime, 0.03);
+            }
+        });
+        notchSlider.addEventListener("input", () => {
+            syncNotch();
+            if (!isPlaying) drawIdleViz();
+        });
+        document.querySelectorAll(".noise-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".noise-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                noiseColor = btn.dataset.noise;
+                if (isPlaying) startAudio();
+            });
+        });
+
+        applyLang(currentLang);
+        drawIdleViz();
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# DeepWave serves zero ads and integrates zero advertising networks.
+# This file intentionally authorizes no ad sellers.

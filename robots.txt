@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qhonarq.github.io/DeepWave/sitemap.xml
