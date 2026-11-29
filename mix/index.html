@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepWave — Offline DW1 Mix Recipe Decoder</title>
+    <meta name="description" content="Decode and preview shared DeepWave DW1 acoustic mix recipes 100% client-side with zero server transmission, then open directly in DeepWave for Android.">
+    <meta name="theme-color" content="#05050A">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DeepWave — Shared Sleep Mix Recipe">
+    <meta property="og:description" content="Open this 100% offline DeepWave acoustic mix directly in the app or inspect every sound layer right in your browser.">
+    <meta property="og:image" content="https://qhonarq.github.io/DeepWave/og-card.png">
+    <style>
+        :root {
+            --bg: #05050A;
+            --surface: #0F0E18;
+            --elevated: #1A1827;
+            --border: #312B45;
+            --cyan: #00E5FF;
+            --violet: #9E86FF;
+            --gold: #FFD54F;
+            --green: #00E676;
+            --text: #FBFBFE;
+            --muted: #9A95AC;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(760px 460px at 20% 0%, rgba(0, 229, 255, 0.11), transparent 60%),
+                radial-gradient(640px 420px at 85% 10%, rgba(158, 134, 255, 0.12), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 28px 18px 56px;
+        }
+        .wrap { max-width: 680px; margin: 0 auto; }
+        .top {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 24px; gap: 12px; flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-weight: 900; letter-spacing: 3px; font-size: 16px; color: var(--text); text-decoration: none;
+        }
+        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+        .badge {
+            font-size: 11px; font-weight: 800; color: var(--cyan);
+            background: rgba(0,229,255,0.10); border: 1px solid rgba(0,229,255,0.35);
+            padding: 5px 12px; border-radius: 999px;
+        }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px; margin-bottom: 18px;
+        }
+        h1 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
+        .muted { color: var(--muted); font-size: 14px; margin: 0; }
+        .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+        .chip {
+            font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+            background: var(--elevated); border: 1px solid var(--border); color: var(--text);
+        }
+        .chip.cyan { color: var(--cyan); border-color: rgba(0,229,255,0.4); }
+        .chip.violet { color: #DDD2FF; border-color: rgba(158,134,255,0.45); }
+        .layer { margin-bottom: 12px; }
+        .layer-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+        .bar { height: 9px; border-radius: 999px; background: var(--elevated); overflow: hidden; }
+        .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 18px; border-radius: 14px; font-weight: 800; font-size: 14px;
+            text-decoration: none; cursor: pointer; border: 1px solid transparent; flex: 1 1 180px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #00E5FF, #5B8CFF); color: #05050A; }
+        .btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border); }
+        .code-box {
+            margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+            background: #07070D; border: 1px solid var(--border);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px; color: var(--cyan); word-break: break-all;
+        }
+        input[type="text"] {
+            width: 100%; padding: 13px 14px; border-radius: 12px; margin-top: 10px;
+            background: #07070D; border: 1px solid var(--border); color: var(--text); font-size: 14px;
+        }
+        .err { color: #FF8A80; font-size: 13px; font-weight: 700; margin-top: 10px; }
+        .privacy-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 18px; }
+        a.plain { color: var(--cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="brand" href="../index.html"><span class="dot"></span>DEEPWAVE</a>
+            <span class="badge">100% CLIENT-SIDE &middot; ZERO SERVER</span>
+        </div>
+
+        <div class="card" id="recipeCard" style="display:none;">
+            <h1 id="mixTitle">Shared Acoustic Mix</h1>
+            <p class="muted" id="mixSub">Decoded locally in your browser via CRC-8 verification.</p>
+            <div class="meta-row" id="metaChips"></div>
+            <div id="layersList"></div>
+            <div class="code-box" id="codeDisplay"></div>
+            <div class="actions">
+                <a class="btn btn-primary" id="openAppBtn" href="#">Open in DeepWave App</a>
+                <button class="btn btn-secondary" id="copyBtn" type="button">Copy DW1 Code</button>
+                <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.deepwave.app" rel="noopener noreferrer">Get DeepWave on Google Play</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h1 style="font-size:20px;">Decode Any DW1 Mix Code</h1>
+            <p class="muted">Paste a <strong>DW1:...</strong> code, QR text, or shared DeepWave link below to inspect every layer offline.</p>
+            <input id="codeInput" type="text" placeholder="DW1:..." autocomplete="off" spellcheck="false" aria-label="Paste DW1 mix code">
+            <div class="actions" style="margin-top:12px;">
+                <button class="btn btn-primary" id="decodeBtn" type="button">Inspect Recipe</button>
+                <a class="btn btn-secondary" href="../index.html">Explore DeepWave</a>
+            </div>
+            <div class="err" id="errMsg" role="alert" style="display:none;"></div>
+        </div>
+
+        <p class="privacy-note">
+            Privacy guarantee: mix codes live after the URL <code>#</code> hash fragment and are decoded exclusively inside your browser — nothing is ever sent to any server.
+            <br><a class="plain" href="../privacy_policy.html">Privacy Policy &amp; Sound Credits</a>
+        </p>
+    </div>
+
+    <script>
+    (function () {
+        const CHANNELS = [
+            "Deep Brown Noise", "Night Rain", "Pink Calm", "Pure White Noise",
+            "4 Hz Delta Binaural", "432 Hz Warm Harmonic", "528 Hz Harmonic Tone", "7.83 Hz Schumann",
+            "Cabin Fire", "8 Hz Theta Focus", "Green Nature Noise", "Pacific Waves",
+            "Alpine Wind", "Tibetan Bowl", "Cosmic Sub-Bass", "Forest Stream",
+            "Night Crickets", "Distant Thunder", "Morning Birds", "Sleeper Train",
+            "Cozy Library", "Cat Purr", "Cozy Car Rain"
+        ];
+        const TONES = ["Pure Hi-Fi", "Warm Velvet", "Cozy Shelter", "360° Spatial"];
+
+        function crc8(bytes, offset, len) {
+            let crc = 0x5A;
+            for (let i = offset; i < offset + len; i++) {
+                crc ^= (bytes[i] & 0xFF);
+                for (let b = 0; b < 8; b++) {
+                    crc = (crc & 0x80) !== 0 ? ((crc << 1) ^ 0x07) & 0xFF : (crc << 1) & 0xFF;
+                }
+            }
+            return crc & 0xFF;
+        }
+
+        function b64UrlToBytes(token) {
+            const norm = token.replace(/-/g, "+").replace(/_/g, "/");
+            const pad = norm.length % 4 === 0 ? "" : "=".repeat(4 - (norm.length % 4));
+            const bin = atob(norm + pad);
+            const out = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+        }
+
+        function decodeDW1(raw) {
+            if (!raw || raw.length > 2048) return null;
+            const m = /DW1(?::|%3[Aa])([A-Za-z0-9_-]+)/.exec(raw);
+            if (!m) return null;
+            const token = m[1];
+            if (token.length > 512) return null;
+            let pkt;
+            try { pkt = b64UrlToBytes(token); } catch (_) { return null; }
+            if (pkt.length < 3) return null;
+            if (pkt[0] !== crc8(pkt, 1, pkt.length - 1)) return null;
+
+            const flags = pkt[1];
+            const toneIdx = flags & 0x07;
+            const hasTinnitus = (flags & 0x08) !== 0;
+            const isMasking = (flags & 0x10) !== 0;
+            const hasName = (flags & 0x20) !== 0;
+            const count = pkt[2];
+            let pos = 3;
+            if (pos + count * 2 > pkt.length) return null;
+
+            const layers = [];
+            const seen = new Map();
+            for (let i = 0; i < count; i++) {
+                const idx = pkt[pos++];
+                const vol = Math.min(200, pkt[pos++]);
+                if (idx < CHANNELS.length && vol > 0) {
+                    seen.set(idx, { name: CHANNELS[idx], pct: Math.round(vol / 2) });
+                }
+            }
+            const layers = Array.from(seen.values());
+
+            let tinnitus = null;
+            if (hasTinnitus) {
+                if (pos + 4 > pkt.length) return null;
+                const freq = Math.min(12000, Math.max(1000, (pkt[pos] << 8) | pkt[pos + 1]));
+                const widthOct = Math.min(1.0, Math.max(0.25, pkt[pos + 2] / 100));
+                const depthDb = Math.min(48, Math.max(6, pkt[pos + 3] / 2));
+                pos += 4;
+                tinnitus = { freq, isMasking, mode: isMasking ? "Narrowband Masking" : "Notch Filter", widthOct, depthDb };
+            }
+
+            let name = null;
+            if (hasName) {
+                if (pos >= pkt.length) return null;
+                const nLen = pkt[pos++];
+                if (pos + nLen > pkt.length) return null;
+                name = new TextDecoder("utf-8", { fatal: false })
+                    .decode(pkt.slice(pos, pos + nLen))
+                    .replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "")
+                    .trim()
+                    .slice(0, 40);
+            }
+
+            return {
+                code: "DW1:" + token,
+                name: name || "Shared DeepWave Mix",
+                tone: TONES[toneIdx] || "Warm Velvet",
+                layers,
+                tinnitus
+            };
+        }
+
+        const recipeCard = document.getElementById("recipeCard");
+        const mixTitle = document.getElementById("mixTitle");
+        const metaChips = document.getElementById("metaChips");
+        const layersList = document.getElementById("layersList");
+        const codeDisplay = document.getElementById("codeDisplay");
+        const openAppBtn = document.getElementById("openAppBtn");
+        const copyBtn = document.getElementById("copyBtn");
+        const codeInput = document.getElementById("codeInput");
+        const errMsg = document.getElementById("errMsg");
+
+        let activeCode = "";
+
+        function render(decoded) {
+            errMsg.style.display = "none";
+            if (!decoded || decoded.layers.length === 0) {
+                recipeCard.style.display = "none";
+                errMsg.textContent = "Invalid or corrupted DW1 mix code. Make sure the full DW1:... token is pasted.";
+                errMsg.style.display = "block";
+                return;
+            }
+            activeCode = decoded.code;
+            mixTitle.textContent = decoded.name;
+            metaChips.innerHTML = "";
+            const addChip = (text, cls) => {
+                const s = document.createElement("span");
+                s.className = "chip " + (cls || "");
+                s.textContent = text;
+                metaChips.appendChild(s);
+            };
+            addChip("Tone: " + decoded.tone, "cyan");
+            addChip(decoded.layers.length + (decoded.layers.length === 1 ? " layer" : " layers"));
+            if (decoded.tinnitus) {
+                const t = decoded.tinnitus;
+                const detail = t.isMasking
+                    ? (t.mode + " · " + t.freq + " Hz · " + t.widthOct.toFixed(2) + " oct")
+                    : (t.mode + " · " + t.freq + " Hz · -" + t.depthDb + " dB · " + t.widthOct.toFixed(2) + " oct");
+                addChip(detail, "violet");
+            }
+
+            layersList.innerHTML = "";
+            decoded.layers.sort((a, b) => b.pct - a.pct).forEach(l => {
+                const row = document.createElement("div");
+                row.className = "layer";
+                const top = document.createElement("div");
+                top.className = "layer-top";
+                const nm = document.createElement("span"); nm.textContent = l.name;
+                const pc = document.createElement("span"); pc.textContent = l.pct + "%";
+                top.appendChild(nm); top.appendChild(pc);
+                const bar = document.createElement("div"); bar.className = "bar";
+                const fill = document.createElement("div"); fill.className = "fill";
+                fill.style.width = Math.max(4, l.pct) + "%";
+                bar.appendChild(fill);
+                row.appendChild(top); row.appendChild(bar);
+                layersList.appendChild(row);
+            });
+
+            codeDisplay.textContent = decoded.code;
+            openAppBtn.href = "deepwave://mix?code=" + encodeURIComponent(decoded.code);
+            recipeCard.style.display = "block";
+        }
+
+        function tryFromUrl() {
+            const combined = (window.location.hash || "") + " " + (window.location.search || "");
+            let raw = combined;
+            try { raw = decodeURIComponent(combined); } catch (_) {}
+            if (/DW1:/i.test(raw)) {
+                const decoded = decodeDW1(raw);
+                if (decoded) {
+                    codeInput.value = decoded.code;
+                    render(decoded);
+                } else {
+                    render(null);
+                }
+            }
+        }
+
+        document.getElementById("decodeBtn").addEventListener("click", () => render(decodeDW1(codeInput.value.trim())));
+        codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") render(decodeDW1(codeInput.value.trim())); });
+        copyBtn.addEventListener("click", async () => {
+            if (!activeCode) return;
+            try {
+                await navigator.clipboard.writeText(activeCode);
+                copyBtn.textContent = "✓ Copied!";
+                setTimeout(() => { copyBtn.textContent = "Copy DW1 Code"; }, 1800);
+            } catch (_) {}
+        });
+        window.addEventListener("hashchange", tryFromUrl);
+        tryFromUrl();
+    })();
+    </script>
+</body>
+</html>
