@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.deepwave.app",
+      "sha256_cert_fingerprints": [
+        "A1:6F:79:54:B2:FB:3D:4F:09:63:1C:59:5D:24:0E:B7:9C:CB:74:3F:82:57:8B:DF:26:3F:C2:65:67:FC:FD:B2",
+        "E1:D8:FC:65:4E:BA:ED:E2:E8:B5:96:6D:C0:C6:E4:8A:73:FA:DE:AD:7B:56:CA:73:66:A6:AB:FB:83:DB:B8:F9"
+      ]
+    }
+  }
+]
